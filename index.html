@@ -520,6 +520,17 @@ main > #booking > .cta-inner { padding-block:clamp(48px,5vw,64px); }
 .service-variants li{padding:2px 0}
 
 #custom-styles{margin:clamp(28px,5vw,46px) auto 0;padding:clamp(20px,4vw,30px) 16px;max-width:730px;border-top:1px solid var(--line)}
+
+.box-braids-details>summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--brown);font-weight:600;list-style:none}
+.box-braids-details>summary::-webkit-details-marker{display:none}
+.box-braids-toggle::after{content:"+"}
+.box-braids-details[open] .box-braids-toggle::after{content:"−"}
+.box-braids-panel{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:16px;padding:2px 18px 16px;align-items:start}
+.box-braids-panel img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.box-braids-panel p{margin:0 0 .6rem;color:var(--ink)}
+.service-list a.box-braids-book{display:inline-flex;padding:8px 16px;background:#ead7aa;border:1px solid #c5a05b;border-radius:999px;color:var(--ink);min-height:44px}
+.service-list a.box-braids-book::after{content:none}
+@media(max-width:440px){.box-braids-panel{grid-template-columns:minmax(0,1fr)}.box-braids-panel img{width:min(100%,150px)}}
 </style>
 
 <title>Hair Braiding in Cambridge &amp; Newmarket | Tress Braid Styles</title>
@@ -673,7 +684,14 @@ main > #booking > .cta-inner { padding-block:clamp(48px,5vw,64px); }
     <p class="service-catalog-intro">Open a category and choose your style. Please ensure you read the <a href="/booking-guidelines.html" style="color:var(--gold-text);font-weight:700;text-decoration:none">booking guidelines</a> carefully before continuing to book.</p>
     <div class="service-catalog">
       <details name="service-category" class="service-category"><summary>Braids</summary><ul class="service-list">
-        <li><a href="/booking-guidelines.html?style=HXNG6AZFCBULCHNWZYPUS6QJ">Box Braids</a></li>
+        <li><details class="box-braids-details">
+  <summary>Box Braids<span aria-hidden="true" class="box-braids-toggle"></span></summary>
+  <div class="box-braids-panel">
+    <img src="https://items-images-production-f.squarecdn.com/files/821d6722492ac42efe6cb7a284c29ffc19244906/original.jpeg?width=384&amp;height=384&amp;fit=cover&amp;enable=upscale&amp;dpr=1" alt="Box Braids with golden highlights" width="384" height="384" loading="lazy" decoding="async">
+    <div><p>Classic box braids in big, medium or small, from shoulder to waist length. Square shows the exact price and time for your chosen option.</p>
+    <a class="box-braids-book" href="/booking-guidelines.html?style=HXNG6AZFCBULCHNWZYPUS6QJ">Book Box Braids</a></div>
+  </div>
+</details></li>
         <li><a href="/booking-guidelines.html?style=KFJEUANWUCG7QRIRVJLEJAGK">Knotless Braids</a></li>
         <li><a href="/booking-guidelines.html?style=VXDF42PIZ22D33H5YTMWCDD5">Boho Knotless Braids</a></li>
         <li><a href="/booking-guidelines.html?style=X66W2WSHIHDU64S4NCPSJXMD">Boho Box Braids</a></li>
