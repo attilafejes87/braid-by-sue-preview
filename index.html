@@ -498,6 +498,25 @@ main > #booking > .cta-inner { padding-block:clamp(48px,5vw,64px); }
   .review-card blockquote p { font-size:clamp(.75rem,3.2vw,1rem); line-height:1.4; overflow-wrap:anywhere; }
   .client-reviews .section-head { margin-bottom:24px; }
 }
+
+/* Compact service catalogue before the hairstyle gallery. */
+.service-catalog-intro{max-width:42rem;margin:0 auto 1.35rem;text-align:center;color:var(--muted)}
+#braid-services{padding-block:clamp(30px,5vw,66px)}
+#braid-services h2{margin:0 0 .65rem}
+.service-catalog{max-width:730px;margin-inline:auto;display:grid;gap:9px;text-align:left}
+.service-category{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.service-category summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;list-style:none;font-weight:700;cursor:pointer;color:var(--ink)}
+.service-category summary::-webkit-details-marker{display:none}
+.service-category summary::after{content:"+";font-weight:400;font-size:1.35rem;line-height:1;color:var(--gold-text);flex:none}
+.service-category[open] summary::after{content:"−"}
+.service-category[open] summary{border-bottom:1px solid var(--line)}
+.service-list,.service-variants{margin:0;padding:0;list-style:none}
+.service-list>li+li{border-top:1px solid var(--line)}
+.service-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 18px;color:var(--brown);font-weight:600;text-decoration:none}
+.service-list a::after{content:"→";color:var(--gold-text);flex:none}
+.service-list a:hover,.service-list a:focus-visible{text-decoration:underline}
+.service-variants{padding:0 18px 14px 20px;color:var(--muted);font-size:.92rem}
+.service-variants li{padding:2px 0}
 </style>
 
 <title>Hair Braiding in Cambridge &amp; Newmarket | Tress Braid Styles</title>
@@ -639,20 +658,60 @@ main > #booking > .cta-inner { padding-block:clamp(48px,5vw,64px); }
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="notice">Personal hair braiding · Across our local area</div>
-  <header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#main" aria-label="Tress Braid Styles — home">Tress Braid Styles</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden><svg class="menu-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="menu-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="nav-links" id="primary-navigation"><a href="#portfolio">Our work</a><a href="#area">Our area</a><a href="#booking">Book an appointment</a></div></nav></header>
+  <header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#main" aria-label="Tress Braid Styles — home">Tress Braid Styles</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden><svg class="menu-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="menu-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Menu</span></button><div class="nav-links" id="primary-navigation"><a href="#braid-services">Services</a><a href="#portfolio">Our work</a><a href="#area">Our area</a><a href="#booking">Book an appointment</a></div></nav></header>
   <main id="main" tabindex="-1">
 <section class="hero"><div class="hero-inner wrap">
-      <div class="hero-copy"><h1 class="hero-page-title">Tress Braid Styles</h1><div class="hero-actions"><a class="button" href="#booking">Book an appointment</a></div></div>
+      <div class="hero-copy"><h1 class="hero-page-title">Tress Braid Styles</h1><div class="hero-actions"><a class="button" href="#braid-services">Browse services</a></div></div>
       <div class="hero-feature"><img src="hero-ai-braids.webp" width="1086" height="1448" alt="AI-generated style inspiration showing long dark braids with warm highlights" fetchpriority="high" decoding="async"></div>
     </div></section>
+<section id="braid-services" class="braid-services" aria-labelledby="braid-services-title">
+  <div class="wrap">
+    <h2 id="braid-services-title">Services</h2>
+    <p class="service-catalog-intro">Open a category and choose your style. You’ll read the booking guidelines before continuing to Square for prices, options and times.</p>
+    <div class="service-catalog">
+      <details name="service-category" class="service-category"><summary>Braids</summary><ul class="service-list">
+        <li><a href="/booking-guidelines.html?style=HXNG6AZFCBULCHNWZYPUS6QJ">Box Braids</a></li>
+        <li><a href="/booking-guidelines.html?style=KFJEUANWUCG7QRIRVJLEJAGK">Knotless Braids</a></li>
+        <li><a href="/booking-guidelines.html?style=VXDF42PIZ22D33H5YTMWCDD5">Boho Knotless Braids</a></li>
+        <li><a href="/booking-guidelines.html?style=X66W2WSHIHDU64S4NCPSJXMD">Boho Box Braids</a></li>
+      </ul></details>
+      <details name="service-category" class="service-category"><summary>Twists</summary><ul class="service-list">
+        <li><a href="/booking-guidelines.html?style=3V6GTASXEGPYFSK357VV3ALA">Twists</a></li>
+        <li><a href="/booking-guidelines.html?style=BPYVDD6RSWY5USC4QOFUFTNH">Kinky Twists</a></li>
+        <li><a href="/booking-guidelines.html?style=QUQXYFOBA7XE4L74O3X3AUUL">Mini Twists</a></li>
+      </ul></details>
+      <details name="service-category" class="service-category"><summary>French Curls</summary><ul class="service-list">
+        <li><a href="/booking-guidelines.html?style=PPOY56DO2GDF3DHQUI5E4P7W">Regular French Curls</a></li>
+        <li><a href="/booking-guidelines.html?style=EU3E5G347FJ3MVFIHI6M3ODP">Knotless French Curls</a></li>
+      </ul></details>
+      <details name="service-category" class="service-category"><summary>Cornrows</summary><ul class="service-list">
+        <li><a href="/booking-guidelines.html?style=BBZP3QRWU4NWMN5NDROIEI54">Wig Cornrows (with natural hair)</a></li>
+        <li><a href="/booking-guidelines.html?style=YYMTPIB5PMQFSO7H4V64NTNP">Straight Back Cornrows</a></li>
+        <li><a href="/booking-guidelines.html?style=YDWWDXOICM3WS2PNJCXCD3DA">Ponytail Cornrows</a></li>
+        <li><a href="/booking-guidelines.html?style=VIRXTLGWGH65A47L52O46TYP">Lemonade Cornrows</a></li>
+        <li><a href="/booking-guidelines.html?style=QGAR2YHNXJWBMIKF6BGUEW2K">Fulani Braids</a></li>
+      </ul></details>
+      <details name="service-category" class="service-category"><summary>Crochet Braids</summary><ul class="service-list">
+        <li><a href="/booking-guidelines.html?style=MFUGHBSKKJIQLR5NP5ZNHYY5">Choose Crochet Braids</a><ul class="service-variants"><li>Crochet (using curly, pre-braided or pre-twisted hair)</li><li>Individual Crochet</li><li>Invisible Part Crochet</li><li>Crochet with Medium Cornrows in Front</li><li>Crochet with Small Cornrows in Front</li></ul></li>
+      </ul></details>
+      <details name="service-category" class="service-category"><summary>More styles &amp; services</summary><ul class="service-list">
+        <li><a href="/booking-guidelines.html?style=6LUW2G5G2YBZDSLYWSJZJN73">Pick &amp; Drop</a></li>
+        <li><a href="/booking-guidelines.html?style=FT2RUU5GAP7RRXT23SZDX6AH">Miracle Knots</a></li>
+        <li><a href="/booking-guidelines.html?style=ZMRTDQ6ZBUZHP5TJ2OO7V52C">Jayda Wayda</a></li>
+        <li><a href="/booking-guidelines.html?style=52CVYZAO5OBMVWUYTOCCFO7E">Weave / Sew-ins</a></li>
+        <li><a href="/booking-guidelines.html?style=WPEHO6C45DOABWWYLDYAUFFA">Hairline Touch-up</a></li>
+      </ul></details>
+    </div>
+  </div>
+</section>
 <section class="work-gallery" aria-label="Explore our work"><div class="wrap">
       <div id="portfolio" class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Hairstyle photographs">
         <p id="carousel-help" class="carousel-help">Explore our work <span>Swipe to explore →</span></p>
         <div id="hero-photo-track" class="carousel-track" tabindex="0" aria-label="Hairstyle photographs" aria-describedby="carousel-help">
           <figure id="hero-photo-1" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><img class="hero-photo" src="gallery-burgundy-braids.webp" width="1086" height="1448" loading="lazy" alt="Burgundy braids with flowing curls" decoding="async"><figcaption>Burgundy braids · Flowing curls</figcaption></figure>
           <figure id="hero-photo-2" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><img src="gallery-highlighted-braids.webp" width="1086" height="1448" loading="lazy" alt="Long braids with golden and brown highlights" decoding="async"><figcaption>Braids · Golden highlights</figcaption></figure>
-          <figure id="hero-photo-3" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="gallery-twisted-bob.webp" width="1086" height="1448" loading="lazy" alt="Short black twists with curled ends" decoding="async"><figcaption>Twisted bob · Curled ends</figcaption></figure>
-          <figure id="hero-photo-4" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="gallery-braided-bun.webp" width="1086" height="1448" loading="lazy" alt="Side view of cornrows gathered into a large braided bun" decoding="async"><figcaption>Braided bun · Side view</figcaption></figure>
+          <figure id="hero-photo-3" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><img src="gallery-twisted-bob.webp" width="1086" height="1448" loading="lazy" alt="Short black twists with curled ends" decoding="async"><figcaption>Twists · Bob with curled ends</figcaption></figure>
+          <figure id="hero-photo-4" class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><img src="gallery-braided-bun.webp" width="1086" height="1448" loading="lazy" alt="Side view of cornrows gathered into a large braided bun" decoding="async"><figcaption>Cornrows · Braided bun</figcaption></figure>
         </div>
         <div class="carousel-navigation">
           <button id="carousel-previous" class="carousel-arrow" type="button" aria-label="Previous hairstyle photo" aria-controls="hero-photo-track" hidden>←</button>
@@ -662,7 +721,6 @@ main > #booking > .cta-inner { padding-block:clamp(48px,5vw,64px); }
         <p id="carousel-position" class="carousel-position" role="status" aria-live="polite" hidden>Photo 1 of 4</p>
       </div>
     </div></section>
-<section id="braid-services" class="braid-services" aria-labelledby="braid-services-title"><div class="wrap"><div class="eyebrow">Find your braided look</div><h2 id="braid-services-title">A style with you in mind.</h2><div class="braid-service-grid"><article class="braid-service-card"><h3>Knotless braids</h3><p>Discuss braid size, length, colour and extensions for your own look.</p><a href="/knotless-braids-newmarket">Explore knotless braids</a></article><article class="braid-service-card"><h3>Cornrows &amp; feed-in braids</h3><p>Share your row pattern and ask about natural-hair or feed-in styles.</p><a href="/cornrows-newmarket">Explore cornrows &amp; feed-in braids</a></article><article class="braid-service-card"><h3>Children’s braids</h3><p>Plan a child’s style, preparation and appointment with a parent or guardian.</p><a href="/childrens-braids-newmarket">Explore children’s braids</a></article></div></div></section>
 <section id="booking" class="cta" aria-labelledby="booking-title"><div class="cta-inner wrap enquiry-layout">
   <div class="enquiry-intro"><div class="eyebrow">Your next look starts here</div><h2 id="booking-title">Book your next look.</h2><p>Browse our services and prices, then request a time in our booking calendar.</p></div>
   <div id="square-booking" class="square-booking"><div><span class="booking-calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 11h18m-13 5 3 3 5-5"/></svg></span></div><a id="square-booking-link" class="button" href="/booking-guidelines.html" data-booking-guidelines>Start booking</a><p>Read the booking guidelines, then choose your style and request a time.</p><p class="booking-provider">Online booking is provided by Square. <a href="https://squareup.com/gb/en/legal/general/privacy" target="_blank" rel="noopener noreferrer">Square privacy information</a></p><details class="booking-preparation"><summary>How to prepare for your appointment</summary><p>Once we confirm your appointment, please have your hair washed, detangled and blow-dried before it begins.</p></details></div>

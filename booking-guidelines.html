@@ -38,7 +38,7 @@ li+li{margin-top:.35em}
 <header><div class="header-inner"><a class="brand" href="/">Tress Braid Styles</a></div></header>
 <main>
 <a class="back" href="/#booking">← Back to booking</a>
-<div class="intro"><div class="eyebrow">Booking guidelines · Important:</div><h1>A Few Things to Know Before Booking</h1></div>
+<div class="intro"><div class="eyebrow">Booking guidelines · Important:</div><h1>A Few Things to Know Before Booking</h1><p id="selected-service" hidden></p></div>
 <div class="policy">
 <section><h2>1. BOOKING INFORMATION</h2><ul><li>All appointments are carried out at the client’s chosen location.</li><li>Please ensure your booking details, including your address and contact information, are correct.</li><li>Mobile travel fees apply to all appointments outside Red Lodge. Travel fees are calculated based on your location and will be confirmed before your appointment.</li></ul></section>
 <section><h2>2. HAIR EXTENSIONS</h2><ul><li>All hairstyle prices are for installation only. Braiding hair and extensions are not included.</li><li>Clients are responsible for providing their own braiding hair and extensions.</li><li>All braiding hair must be <strong>Pre-Stretched</strong>.</li><li>Please ensure you purchase the correct type and quantity of hair required for your chosen hairstyle.</li><li>If you are unsure about the hair needed, please contact me before your appointment.</li></ul></section>
@@ -48,7 +48,22 @@ li+li{margin-top:.35em}
 <section><h2>6. APPOINTMENT TIMES</h2><ul><li>Please ensure you are available and ready at your agreed appointment time.</li><li>If you anticipate any delays or changes, please let me know as soon as possible.</li><li>As a mobile hairdresser, I may occasionally experience travel delays. If this happens, I will keep you informed.</li><li>Please note that significant delays may affect the time available for your appointment.</li></ul></section>
 <p class="thanks">Thank you for booking with me</p>
 </div>
-<div class="actions"><a class="button" href="https://book.squareup.com/appointments/ch3gac3dpsmb8z/location/L8SFJ10GG1WTJ/services">View services &amp; book on Square</a><p class="provider">Online booking is provided by Square.</p></div>
+<div class="actions"><a id="continue-to-square" class="button" href="https://book.squareup.com/appointments/ch3gac3dpsmb8z/location/L8SFJ10GG1WTJ/services">View services &amp; book on Square</a><p class="provider">Online booking is provided by Square.</p></div>
 </main>
+<script>
+(() => {
+  const services = {"HXNG6AZFCBULCHNWZYPUS6QJ":"Box Braids","KFJEUANWUCG7QRIRVJLEJAGK":"Knotless Braids","VXDF42PIZ22D33H5YTMWCDD5":"Boho Knotless Braids","X66W2WSHIHDU64S4NCPSJXMD":"Boho Box Braids","3V6GTASXEGPYFSK357VV3ALA":"Twists","BPYVDD6RSWY5USC4QOFUFTNH":"Kinky Twists","QUQXYFOBA7XE4L74O3X3AUUL":"Mini Twists","PPOY56DO2GDF3DHQUI5E4P7W":"Regular French Curls","EU3E5G347FJ3MVFIHI6M3ODP":"Knotless French Curls","BBZP3QRWU4NWMN5NDROIEI54":"Wig Cornrows (with natural hair)","YYMTPIB5PMQFSO7H4V64NTNP":"Straight Back Cornrows","YDWWDXOICM3WS2PNJCXCD3DA":"Ponytail Cornrows","VIRXTLGWGH65A47L52O46TYP":"Lemonade Cornrows","QGAR2YHNXJWBMIKF6BGUEW2K":"Fulani Braids","MFUGHBSKKJIQLR5NP5ZNHYY5":"Crochet Braids","6LUW2G5G2YBZDSLYWSJZJN73":"Pick & Drop","FT2RUU5GAP7RRXT23SZDX6AH":"Miracle Knots","ZMRTDQ6ZBUZHP5TJ2OO7V52C":"Jayda Wayda","52CVYZAO5OBMVWUYTOCCFO7E":"Weave / Sew-ins","WPEHO6C45DOABWWYLDYAUFFA":"Hairline Touch-up"};
+  const style = new URLSearchParams(location.search).get('style');
+  if (!Object.prototype.hasOwnProperty.call(services, style)) return;
+  const button = document.getElementById('continue-to-square');
+  const choice = document.getElementById('selected-service');
+  button.href += '/' + style;
+  button.textContent = 'Continue to Square';
+  choice.textContent = 'Selected service: ' + services[style];
+  choice.hidden = false;
+  document.querySelector('.back').href = '/#braid-services';
+  document.querySelector('.back').textContent = '← Back to services';
+})();
+</script>
 </body>
 </html>
