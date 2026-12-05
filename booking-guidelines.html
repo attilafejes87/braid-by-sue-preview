@@ -48,7 +48,7 @@ li+li{margin-top:.35em}
 <section><h2>6. APPOINTMENT TIMES</h2><ul><li>Please ensure you are available and ready at your agreed appointment time.</li><li>If you anticipate any delays or changes, please let me know as soon as possible.</li><li>As a mobile hairdresser, I may occasionally experience travel delays. If this happens, I will keep you informed.</li><li>Please note that significant delays may affect the time available for your appointment.</li></ul></section>
 <p class="thanks">Thank you for booking with me</p>
 </div>
-<div class="actions"><a id="continue-to-square" class="button" href="https://book.squareup.com/appointments/ch3gac3dpsmb8z/location/L8SFJ10GG1WTJ/services">View services &amp; book on Square</a><p class="provider">Online booking is provided by Square.</p></div>
+<div class="actions"><a id="continue-to-square" class="button" href="https://book.squareup.com/appointments/ch3gac3dpsmb8z/location/L8SFJ10GG1WTJ/services">View services &amp; book on Square</a><p class="provider">Online booking is provided by Square. <a href="https://squareup.com/gb/en/legal/general/privacy" target="_blank" rel="noopener noreferrer">Square privacy information</a></p></div>
 </main>
 <script>
 (() => {
@@ -58,7 +58,7 @@ li+li{margin-top:.35em}
   const button = document.getElementById('continue-to-square');
   const choice = document.getElementById('selected-service');
   button.href += '/' + style;
-  button.textContent = 'Continue to Square';
+  button.textContent = 'Continue to book';
   choice.textContent = 'Selected service: ' + services[style];
   choice.hidden = false;
   document.querySelector('.back').href = '/#braid-services';

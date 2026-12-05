@@ -3,12 +3,12 @@
   const card = document.getElementById('square-booking');
   const link = document.getElementById('square-booking-link');
   const whatsapp = document.getElementById('whatsapp-enquiry-link');
-  if (!card || !link || !whatsapp) return;
+  if (!whatsapp) return;
   const configuredUrl = String((window.TRESS_SITE_CONFIG || {}).squareBookingUrl || '').trim();
   try {
     const url = new URL(configuredUrl);
     const squareHost = ['squareup.com', 'square.site'].some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
-    if (!link.hasAttribute('data-booking-guidelines') && url.protocol === 'https:' && squareHost && !url.username && !url.password) link.href = url.href;
+    if (link && !link.hasAttribute('data-booking-guidelines') && url.protocol === 'https:' && squareHost && !url.username && !url.password) link.href = url.href;
   } catch (_) { /* The HTML booking link remains available. */ }
   whatsapp.addEventListener('click', () => document.dispatchEvent(new CustomEvent('tress:whatsapp-enquiry')));
   const query = new URLSearchParams(location.search);
@@ -17,25 +17,39 @@
   const styles = {knotless: 'Knotless braids', cornrows: 'Cornrows / feed-in braids', children: 'Children’s braids'};
   const wigKey = query.get('wig') === 'styling' ? 'help' : query.get('wig');
   const wig = Object.hasOwn(wigs, wigKey) ? wigs[wigKey] : null;
-  const product = products[query.get('product')];
-  const style = styles[query.get('style')];
+  const productKey = query.get('product');
+  const styleKey = query.get('style');
+  const product = Object.hasOwn(products, productKey) ? products[productKey] : null;
+  const style = Object.hasOwn(styles, styleKey) ? styles[styleKey] : null;
   const selection = product || wig;
   let message = 'Hi Tress Braid Styles, could you help me choose the right service to book? I’ll send a style photo.';
   if (selection) {
     const title = product ? 'Let’s talk haircare.' : 'Let’s find your next wig.';
-    document.getElementById('booking-title').textContent = title;
-    document.querySelector('.enquiry-intro > p').textContent = 'Message us on WhatsApp to discuss your selection, availability and price.';
+    const bookingTitle = document.getElementById('booking-title');
+    const intro = document.querySelector('.enquiry-intro > p');
+    if (bookingTitle) bookingTitle.textContent = title;
+    if (intro) intro.textContent = 'Message us on WhatsApp to discuss your selection, availability and price.';
     document.getElementById('booking-enquiry-title').textContent = product ? 'Ask about this product' : 'Ask about this wig';
     document.getElementById('booking-enquiry-copy').textContent = 'We’ll confirm availability and the total price before you order.';
     const label = selection.name + (selection.price == null ? '' : ' · Guide price from £' + selection.price.toFixed(2));
     const selected = document.getElementById('booking-selection');
     selected.textContent = label;
     selected.hidden = false;
-    card.hidden = true;
+    if (card) card.hidden = true;
+    else if (location.hash === '#booking') {
+      document.addEventListener('DOMContentLoaded', () => {
+        const enquiries = document.getElementById('custom-styles');
+        if (enquiries) {
+          history.replaceState(history.state, '', '#custom-styles');
+          enquiries.scrollIntoView();
+        }
+      }, { once: true });
+    }
     message = 'Hi Tress Braid Styles, I’d like to ask about ' + label + '.';
     document.getElementById('booking-enquiry-note').textContent = 'An enquiry is not an order. We’ll confirm the exact item, total price and any delivery or collection arrangements before you pay.';
   } else if (style) {
-    document.getElementById('booking-title').textContent = 'Let’s plan your ' + style.toLowerCase() + '.';
+    const bookingTitle = document.getElementById('booking-title');
+    if (bookingTitle) bookingTitle.textContent = 'Let’s plan your ' + style.toLowerCase() + '.';
     message = 'Hi Tress Braid Styles, I’d like help choosing a service for ' + style.toLowerCase() + '. I’ll send a style photo.';
   }
   const chat = new URL('https://wa.me/447901368390');
