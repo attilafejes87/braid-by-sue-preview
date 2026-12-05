@@ -8,7 +8,7 @@
   try {
     const url = new URL(configuredUrl);
     const squareHost = ['squareup.com', 'square.site'].some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain));
-    if (url.protocol === 'https:' && squareHost && !url.username && !url.password) link.href = url.href;
+    if (!link.hasAttribute('data-booking-guidelines') && url.protocol === 'https:' && squareHost && !url.username && !url.password) link.href = url.href;
   } catch (_) { /* The HTML booking link remains available. */ }
   whatsapp.addEventListener('click', () => document.dispatchEvent(new CustomEvent('tress:whatsapp-enquiry')));
   const query = new URLSearchParams(location.search);
