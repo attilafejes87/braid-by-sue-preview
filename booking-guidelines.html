@@ -48,7 +48,7 @@ li+li{margin-top:.35em}
 <section><h2>6. APPOINTMENT TIMES</h2><ul><li>Please ensure you are available and ready at your agreed appointment time.</li><li>If you anticipate any delays or changes, please let me know as soon as possible.</li><li>As a mobile hairdresser, I may occasionally experience travel delays. If this happens, I will keep you informed.</li><li>Please note that significant delays may affect the time available for your appointment.</li></ul></section>
 <p class="thanks">Thank you for booking with me</p>
 </div>
-<div class="actions"><a id="continue-to-square" class="button" href="https://book.squareup.com/appointments/ch3gac3dpsmb8z/location/L8SFJ10GG1WTJ/services">View services &amp; book on Square</a><p class="provider">Online booking is provided by Square. <a href="https://squareup.com/gb/en/legal/general/privacy" target="_blank" rel="noopener noreferrer">Square privacy information</a></p></div>
+<div class="actions"><p id="box-option-reminder" hidden></p><a id="continue-to-square" class="button" href="https://book.squareup.com/appointments/ch3gac3dpsmb8z/location/L8SFJ10GG1WTJ/services">View services &amp; book on Square</a><p class="provider">Online booking is provided by Square. <a href="https://squareup.com/gb/en/legal/general/privacy" target="_blank" rel="noopener noreferrer">Square privacy information</a></p></div>
 </main>
 <script>
 (() => {
@@ -61,6 +61,16 @@ li+li{margin-top:.35em}
   button.textContent = 'Continue to book';
   choice.textContent = 'Selected service: ' + services[style];
   choice.hidden = false;
+  if (style === 'HXNG6AZFCBULCHNWZYPUS6QJ') {
+    const boxOptions = {"big-shoulder":"Big · Shoulder length","big-mid-back":"Big · Mid-back length","big-lower-back":"Big · Lower-back length","big-waist":"Big · Waist length","medium-shoulder":"Medium · Shoulder length","medium-mid-back":"Medium · Mid-back length","medium-lower-back":"Medium · Lower-back length","medium-waist":"Medium · Waist length","small-shoulder":"Small · Shoulder length","small-mid-back":"Small · Mid-back length","small-lower-back":"Small · Lower-back length","small-waist":"Small · Waist length"};
+    const key = new URLSearchParams(location.hash.slice(1)).get('box');
+    if (Object.prototype.hasOwnProperty.call(boxOptions, key)) {
+      choice.textContent += ' · ' + boxOptions[key];
+      const reminder = document.getElementById('box-option-reminder');
+      reminder.textContent = 'In Square, choose ' + boxOptions[key].replace(/ length$/, '') + ' before picking your time.';
+      reminder.hidden = false;
+    }
+  }
   document.querySelector('.back').href = '/#braid-services';
   document.querySelector('.back').textContent = '← Back to services';
 })();
