@@ -5,7 +5,7 @@
   const legacyBooking = ['#booking', '#braid-services', '#custom-styles'].includes(location.hash);
   const enquiryQuery = new URLSearchParams(location.search);
   if (homePage && (legacyBooking || ['style', 'wig', 'product'].some(key => enquiryQuery.has(key)))) {
-    location.replace('/booking.html' + location.search + location.hash);
+    location.replace('/booking' + location.search + location.hash);
     return;
   }
   const card = document.getElementById('square-booking');
