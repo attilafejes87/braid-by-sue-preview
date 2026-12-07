@@ -1,5 +1,13 @@
 (() => {
   'use strict';
+  // Keep previously shared homepage booking URLs working after the move.
+  const homePage = location.pathname === '/' || location.pathname === '/index.html';
+  const legacyBooking = ['#booking', '#braid-services', '#custom-styles'].includes(location.hash);
+  const enquiryQuery = new URLSearchParams(location.search);
+  if (homePage && (legacyBooking || ['style', 'wig', 'product'].some(key => enquiryQuery.has(key)))) {
+    location.replace('/booking.html' + location.search + location.hash);
+    return;
+  }
   const card = document.getElementById('square-booking');
   const link = document.getElementById('square-booking-link');
   const whatsapp = document.getElementById('whatsapp-enquiry-link');
@@ -52,7 +60,7 @@
     if (bookingTitle) bookingTitle.textContent = 'Let’s plan your ' + style.toLowerCase() + '.';
     message = 'Hi Tress Braid Styles, I’d like help choosing a service for ' + style.toLowerCase() + '. I’ll send a style photo.';
   }
-  const chat = new URL('https://wa.me/447901368390');
+  const chat = new URL('https://wa.me/447474851701');
   chat.searchParams.set('text', message);
   whatsapp.href = chat.href;
 })();
